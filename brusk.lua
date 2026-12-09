@@ -1,4 +1,4 @@
--- سڕینەوەی کۆن ئەگەر هەبێت
+-- ==================== BRUSK HUB | OVERLORD EDITION (10X STRONGER) ====================
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -6,32 +6,35 @@ local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 local Camera = workspace.CurrentCamera
 
-if PlayerGui:FindFirstChild("BruskProHub") then
-    PlayerGui.BruskProHub:Destroy()
+if PlayerGui:FindFirstChild("BruskOverlordHub") then
+    PlayerGui.BruskOverlordHub:Destroy()
 end
 
 -- ڕێکخستنەکان و دۆخی تایبەتمەندییەکان
 local State = {
     NormalSpeedEnabled = false,
-    NormalSpeed = 60,
+    NormalSpeed = 95,
     CarrySpeedEnabled = false,
-    CarrySpeed = 30,
+    CarrySpeed = 65,
+    InfJump = true,
+    NoClip = false,
 
     FlingTouch = false,
-    TPDown = false,
     AutoBat = false,
     TPSpam = false,
     BatAimbot = false,
     SpinFast = false,
 
+    OmniKillAura = false,
+    AutoDodge = false,
     Aimbot = false,
-    AntiFling = true,
+    GodAntiFling = true,
     ESP = false,
     ESPLine = false,
     ShowFloatHUD = true
 }
 
--- فەنکشنی جووڵاندنی پەنجەرە بۆ مۆبایل (Delta Friendly Drag)
+-- جووڵاندنی پەنجەرە بۆ مۆبایل (Delta Mobile Drag)
 local function MakeDraggable(frame)
     local dragging, dragInput, dragStart, startPos
     frame.InputBegan:Connect(function(input)
@@ -61,7 +64,7 @@ end
 
 -- دروستکردنی ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "BruskProHub"
+ScreenGui.Name = "BruskOverlordHub"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.DisplayOrder = 999999
 ScreenGui.Parent = PlayerGui
@@ -69,35 +72,35 @@ ScreenGui.Parent = PlayerGui
 -- ==================== چوارچێوەی سەرەکی ====================
 local Main = Instance.new("Frame")
 Main.Name = "MainFrame"
-Main.Size = UDim2.new(0, 320, 0, 315)
-Main.Position = UDim2.new(0.12, 0, 0.16, 0)
-Main.BackgroundColor3 = Color3.fromRGB(14, 15, 19)
+Main.Size = UDim2.new(0, 325, 0, 325)
+Main.Position = UDim2.new(0.08, 0, 0.14, 0)
+Main.BackgroundColor3 = Color3.fromRGB(11, 12, 16)
 Main.BorderSizePixel = 0
 Main.Parent = ScreenGui
 MakeDraggable(Main)
 
 Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 10)
 local MainStroke = Instance.new("UIStroke", Main)
-MainStroke.Thickness = 1.5
-MainStroke.Color = Color3.fromRGB(45, 50, 65)
+MainStroke.Thickness = 2
+MainStroke.Color = Color3.fromRGB(255, 45, 85)
 
 -- سەردێڕ
 local Title = Instance.new("TextLabel")
-Title.Size = UDim2.new(0.6, 0, 0, 36)
+Title.Size = UDim2.new(0.7, 0, 0, 36)
 Title.Position = UDim2.new(0, 14, 0, 4)
 Title.BackgroundTransparency = 1
-Title.Text = "BRUSK HUB"
+Title.Text = "👑 BRUSK HUB | OVERLORD"
 Title.TextColor3 = Color3.fromRGB(255, 255, 255)
 Title.TextXAlignment = Enum.TextXAlignment.Left
 Title.Font = Enum.Font.GothamBlack
-Title.TextSize = 15
+Title.TextSize = 14
 Title.Parent = Main
 
 -- دوگمەی بچووککردنەوە (-) و داخستن (X)
 local MinBtn = Instance.new("TextButton")
 MinBtn.Size = UDim2.new(0, 26, 0, 24)
 MinBtn.Position = UDim2.new(1, -64, 0, 8)
-MinBtn.BackgroundColor3 = Color3.fromRGB(28, 30, 38)
+MinBtn.BackgroundColor3 = Color3.fromRGB(26, 28, 36)
 MinBtn.Text = "-"
 MinBtn.TextColor3 = Color3.fromRGB(220, 220, 220)
 MinBtn.Font = Enum.Font.GothamBold
@@ -108,7 +111,7 @@ Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 6)
 local CloseBtn = Instance.new("TextButton")
 CloseBtn.Size = UDim2.new(0, 26, 0, 24)
 CloseBtn.Position = UDim2.new(1, -34, 0, 8)
-CloseBtn.BackgroundColor3 = Color3.fromRGB(28, 30, 38)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(26, 28, 36)
 CloseBtn.Text = "X"
 CloseBtn.TextColor3 = Color3.fromRGB(220, 220, 220)
 CloseBtn.Font = Enum.Font.GothamBold
@@ -118,20 +121,20 @@ Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 6)
 
 -- دوگمەی بازنەیی (B) بۆ کردنەوە
 local OpenBtn = Instance.new("TextButton")
-OpenBtn.Size = UDim2.new(0, 44, 0, 44)
+OpenBtn.Size = UDim2.new(0, 46, 0, 46)
 OpenBtn.Position = UDim2.new(0.02, 0, 0.25, 0)
-OpenBtn.BackgroundColor3 = Color3.fromRGB(14, 15, 19)
+OpenBtn.BackgroundColor3 = Color3.fromRGB(11, 12, 16)
 OpenBtn.Text = "B"
-OpenBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+OpenBtn.TextColor3 = Color3.fromRGB(255, 45, 85)
 OpenBtn.Font = Enum.Font.GothamBlack
-OpenBtn.TextSize = 18
+OpenBtn.TextSize = 20
 OpenBtn.Visible = false
 OpenBtn.Parent = ScreenGui
 MakeDraggable(OpenBtn)
 Instance.new("UICorner", OpenBtn).CornerRadius = UDim.new(1, 0)
 local OBS = Instance.new("UIStroke", OpenBtn)
 OBS.Thickness = 2
-OBS.Color = Color3.fromRGB(255, 255, 255)
+OBS.Color = Color3.fromRGB(255, 45, 85)
 
 local function ToggleMenu(show)
     Main.Visible = show
@@ -159,7 +162,7 @@ local Pages = {}
 
 local function CreateTab(name, isDefault)
     local Btn = Instance.new("TextButton")
-    Btn.Size = UDim2.new(0, 72, 1, 0)
+    Btn.Size = UDim2.new(0, 74, 1, 0)
     Btn.BackgroundColor3 = isDefault and Color3.fromRGB(245, 245, 245) or Color3.fromRGB(24, 26, 33)
     Btn.Text = name
     Btn.TextColor3 = isDefault and Color3.fromRGB(15, 15, 20) or Color3.fromRGB(170, 175, 190)
@@ -173,7 +176,7 @@ local function CreateTab(name, isDefault)
     Page.Position = UDim2.new(0, 14, 0, 100)
     Page.BackgroundTransparency = 1
     Page.ScrollBarThickness = 2
-    Page.CanvasSize = UDim2.new(0, 0, 0, 360)
+    Page.CanvasSize = UDim2.new(0, 0, 0, 460)
     Page.Visible = isDefault
     Page.Parent = Main
 
@@ -206,14 +209,14 @@ local TargetLabel = Instance.new("TextLabel")
 TargetLabel.Size = UDim2.new(1, -28, 0, 20)
 TargetLabel.Position = UDim2.new(0, 14, 0, 76)
 TargetLabel.BackgroundTransparency = 1
-TargetLabel.Text = "Target: چاوەڕێی ئامانج..."
-TargetLabel.TextColor3 = Color3.fromRGB(145, 150, 165)
+TargetLabel.Text = "Target: گەڕان بەدوای دوژمن..."
+TargetLabel.TextColor3 = Color3.fromRGB(255, 75, 110)
 TargetLabel.TextXAlignment = Enum.TextXAlignment.Left
-TargetLabel.Font = Enum.Font.GothamSemibold
+TargetLabel.Font = Enum.Font.GothamBold
 TargetLabel.TextSize = 11
 TargetLabel.Parent = Main
 
--- ==================== ٦ دوگمە چوارگۆشەییەکەی لای دەستی ڕاست ====================
+-- ==================== ٦ دوگمە خێراکەی لای دەستی ڕاست ====================
 local RightHUD = Instance.new("Frame")
 RightHUD.Name = "RightActionButtons"
 RightHUD.Size = UDim2.new(0, 166, 0, 180)
@@ -245,8 +248,8 @@ local function CreateRightSquareBtn(col, row, labelText, stateKey, onInstantClic
     local function UpdateVisual()
         if State[stateKey] then
             Btn.BackgroundColor3 = Color3.fromRGB(16, 18, 22)
-            Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-            Stroke.Color = Color3.fromRGB(255, 255, 255)
+            Btn.TextColor3 = Color3.fromRGB(255, 65, 100)
+            Stroke.Color = Color3.fromRGB(255, 65, 100)
         else
             Btn.BackgroundColor3 = Color3.fromRGB(242, 243, 247)
             Btn.TextColor3 = Color3.fromRGB(16, 18, 22)
@@ -259,7 +262,7 @@ local function CreateRightSquareBtn(col, row, labelText, stateKey, onInstantClic
     Btn.MouseButton1Click:Connect(function()
         if onInstantClick then
             Btn.BackgroundColor3 = Color3.fromRGB(16, 18, 22)
-            Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            Btn.TextColor3 = Color3.fromRGB(255, 65, 100)
             onInstantClick()
             task.delay(0.25, function()
                 Btn.BackgroundColor3 = Color3.fromRGB(242, 243, 247)
@@ -281,20 +284,15 @@ local function DoTPDown()
     local char = LocalPlayer.Character
     local hrp = char and char:FindFirstChild("HumanoidRootPart")
     if hrp then
-        hrp.CFrame = hrp.CFrame * CFrame.new(0, -18, 0)
+        hrp.CFrame = hrp.CFrame * CFrame.new(0, -22, 0)
         hrp.AssemblyLinearVelocity = Vector3.zero
     end
 end
 
--- ڕیزی ١: FLING TOUCH | TP DOWN
 CreateRightSquareBtn(0, 0, "FLING\nTOUCH", "FlingTouch")
 CreateRightSquareBtn(1, 0, "TP\nDOWN", "TPDown", DoTPDown)
-
--- ڕیزی ٢: AUTO BAT | TP SPAM
 CreateRightSquareBtn(0, 1, "AUTO\nBAT", "AutoBat")
 CreateRightSquareBtn(1, 1, "TP\nSPAM", "TPSpam")
-
--- ڕیزی ٣: BAT AIMBOT | AUTO SPIN
 CreateRightSquareBtn(0, 2, "BAT\nAIMBOT", "BatAimbot")
 CreateRightSquareBtn(1, 2, "AUTO\nSPIN", "SpinFast")
 
@@ -320,7 +318,7 @@ local function AddModernToggle(parentPage, titleText, stateKey, callback)
     local Pill = Instance.new("TextButton")
     Pill.Size = UDim2.new(0, 44, 0, 22)
     Pill.Position = UDim2.new(1, -56, 0.5, -11)
-    Pill.BackgroundColor3 = State[stateKey] and Color3.fromRGB(245, 245, 245) or Color3.fromRGB(45, 48, 60)
+    Pill.BackgroundColor3 = State[stateKey] and Color3.fromRGB(255, 50, 90) or Color3.fromRGB(45, 48, 60)
     Pill.Text = ""
     Pill.Parent = Row
     Instance.new("UICorner", Pill).CornerRadius = UDim.new(1, 0)
@@ -328,19 +326,17 @@ local function AddModernToggle(parentPage, titleText, stateKey, callback)
     local Circle = Instance.new("Frame")
     Circle.Size = UDim2.new(0, 16, 0, 16)
     Circle.Position = State[stateKey] and UDim2.new(1, -19, 0.5, -8) or UDim2.new(0, 3, 0.5, -8)
-    Circle.BackgroundColor3 = State[stateKey] and Color3.fromRGB(15, 16, 20) or Color3.fromRGB(200, 205, 215)
+    Circle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     Circle.Parent = Pill
     Instance.new("UICorner", Circle).CornerRadius = UDim.new(1, 0)
 
     local function Refresh()
         if State[stateKey] then
-            Pill.BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+            Pill.BackgroundColor3 = Color3.fromRGB(255, 50, 90)
             Circle.Position = UDim2.new(1, -19, 0.5, -8)
-            Circle.BackgroundColor3 = Color3.fromRGB(15, 16, 20)
         else
             Pill.BackgroundColor3 = Color3.fromRGB(45, 48, 60)
             Circle.Position = UDim2.new(0, 3, 0.5, -8)
-            Circle.BackgroundColor3 = Color3.fromRGB(200, 205, 215)
         end
         if RightBtnUpdaters[stateKey] then
             RightBtnUpdaters[stateKey]()
@@ -409,7 +405,7 @@ local function AddNumberStepper(parentPage, titleText, valueKey, enableKey, step
     local function UpdateTitle()
         if State[enableKey] then
             NameBtn.Text = titleText .. " [ON]"
-            NameBtn.TextColor3 = Color3.fromRGB(0, 210, 140)
+            NameBtn.TextColor3 = Color3.fromRGB(255, 75, 110)
         else
             NameBtn.Text = titleText .. " [OFF]"
             NameBtn.TextColor3 = Color3.fromRGB(180, 185, 200)
@@ -437,37 +433,108 @@ local function AddNumberStepper(parentPage, titleText, valueKey, enableKey, step
 end
 
 -- ==================== پڕکردنەوەی تابەکان ====================
-AddNumberStepper(MainPage, "NORMAL SPEED", "NormalSpeed", "NormalSpeedEnabled", 5, 16, 200)
-AddNumberStepper(MainPage, "CARRY SPEED", "CarrySpeed", "CarrySpeedEnabled", 5, 16, 150)
-AddModernToggle(MainPage, "AUTO BAT FAST", "AutoBat")
-AddModernToggle(MainPage, "AUTO SPIN FAST", "SpinFast")
+AddNumberStepper(MainPage, "NORMAL SPEED", "NormalSpeed", "NormalSpeedEnabled", 10, 16, 300)
+AddNumberStepper(MainPage, "CARRY SPEED", "CarrySpeed", "CarrySpeedEnabled", 10, 16, 250)
+AddModernToggle(MainPage, "OMNI KILL AURA (٤٥ مەتر)", "OmniKillAura")
+AddModernToggle(MainPage, "OVERLORD AUTO BAT", "AutoBat")
+AddModernToggle(MainPage, "INFINITE JUMP (بازدانی بێسنوور)", "InfJump")
+AddModernToggle(MainPage, "NOCLIP (تێپەڕین بە دیواردا)", "NoClip")
 AddModernToggle(MainPage, "AIMBOT", "Aimbot")
 AddModernToggle(MainPage, "ESP PLAYER", "ESP")
 AddModernToggle(MainPage, "ESP LINE", "ESPLine")
 
-AddModernToggle(PvPPage, "AUTO BAT FAST", "AutoBat")
-AddModernToggle(PvPPage, "AUTO SPIN FAST", "SpinFast")
+AddModernToggle(PvPPage, "OMNI KILL AURA (هەموو یاریزانەکان)", "OmniKillAura")
+AddModernToggle(PvPPage, "VOID TP SPAM (تارمایی)", "TPSpam")
+AddModernToggle(PvPPage, "AUTO DODGE (خۆدزینەوەی خۆکار)", "AutoDodge")
 AddModernToggle(PvPPage, "BAT AIMBOT (ئاراستەی دار)", "BatAimbot")
-AddModernToggle(PvPPage, "FLING TOUCH", "FlingTouch")
-AddModernToggle(PvPPage, "AUTO TP SPAM", "TPSpam")
-AddModernToggle(PvPPage, "ANTI FLING & RAGDOLL", "AntiFling")
+AddModernToggle(PvPPage, "OVERLORD SPIN", "SpinFast")
+AddModernToggle(PvPPage, "BLACK HOLE FLING", "FlingTouch")
+AddModernToggle(PvPPage, "GOD ANTI-FLING & ANTI-STUN", "GodAntiFling")
 
 AddModernToggle(HudPage, "SHOW RIGHT BUTTONS", "ShowFloatHUD", function(v)
     RightHUD.Visible = v
 end)
 
--- ==================== لۆژیکی کارکردنی هەموو بەشەکان ====================
-local function GetNearestPlayer()
+-- ==================== فەنکشنی بازدانی بێسنوور ====================
+UserInputService.JumpRequest:Connect(function()
+    if State.InfJump then
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
+
+-- ==================== فەنکشنی هێرشی هەمەلایەنە + Mega Reach ====================
+local lastSwing = 0
+local function TriggerOverlordAttack(myChar, myHum, allTargets)
+    local tool = myChar:FindFirstChildOfClass("Tool")
+    if not tool then
+        for _, item in pairs(LocalPlayer.Backpack:GetChildren()) do
+            if item:IsA("Tool") and (item.Name:lower():find("bat") or item.Name:lower():find("slap") or item.Name:lower():find("stick") or item.Name:lower():find("sword")) then
+                myHum:EquipTool(item)
+                tool = item
+                break
+            end
+        end
+        if not tool then
+            local first = LocalPlayer.Backpack:FindFirstChildOfClass("Tool")
+            if first then
+                myHum:EquipTool(first)
+                tool = first
+            end
+        end
+    end
+
+    if tool then
+        local handle = tool:FindFirstChild("Handle")
+        if handle and handle:IsA("BasePart") then
+            handle.Massless = true
+            handle.CanCollide = false
+            handle.Size = Vector3.new(35, 35, 35) -- مەودای زۆر گەورە
+        end
+
+        if tick() - lastSwing >= 0.025 then -- ٤٠ لێدان لە چرکەیەکدا
+            lastSwing = tick()
+            tool:Activate()
+            for _, rem in pairs(tool:GetDescendants()) do
+                if rem:IsA("RemoteEvent") then
+                    pcall(function() rem:FireServer() end)
+                end
+            end
+
+            -- لێدانی هەموو دوژمنە نزیکەکان بەیەکەوە (Multi-Target Hit)
+            if handle and firetouchinterest then
+                for _, tPlayer in ipairs(allTargets) do
+                    if tPlayer.Character and tPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                        pcall(function()
+                            firetouchinterest(handle, tPlayer.Character.HumanoidRootPart, 0)
+                            firetouchinterest(handle, tPlayer.Character.HumanoidRootPart, 1)
+                        end)
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- ==================== لۆژیکی سەرەکی ====================
+local function GetTargetsInfo()
     local nearest, shortestDist = nil, math.huge
+    local nearbyList = {}
     local myChar = LocalPlayer.Character
     local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
-    if not myHRP then return nil, 0 end
+    if not myHRP then return nil, 0, nearbyList end
 
     for _, p in pairs(Players:GetPlayers()) do
         if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
             local hum = p.Character:FindFirstChildOfClass("Humanoid")
             if hum and hum.Health > 0 then
                 local dist = (myHRP.Position - p.Character.HumanoidRootPart.Position).Magnitude
+                if dist <= 45 then
+                    table.insert(nearbyList, p)
+                end
                 if dist < shortestDist then
                     shortestDist = dist
                     nearest = p
@@ -475,7 +542,7 @@ local function GetNearestPlayer()
             end
         end
     end
-    return nearest, math.floor(shortestDist)
+    return nearest, math.floor(shortestDist), nearbyList
 end
 
 -- هێڵی ESP
@@ -487,22 +554,33 @@ local Att1 = Instance.new("Attachment")
 local LineBeam = Instance.new("Beam")
 LineBeam.Attachment0 = Att0
 LineBeam.Attachment1 = Att1
-LineBeam.Width0 = 0.15
-LineBeam.Width1 = 0.15
-LineBeam.Color = ColorSequence.new(Color3.fromRGB(0, 200, 255))
+LineBeam.Width0 = 0.2
+LineBeam.Width1 = 0.2
+LineBeam.Color = ColorSequence.new(Color3.fromRGB(255, 50, 90))
 LineBeam.FaceCamera = true
 LineBeam.Enabled = false
 LineBeam.Parent = BeamFolder
 
+-- کاریگەری ڕەنگی سەردێڕ (RGB)
+task.spawn(function()
+    local h = 0
+    while task.wait(0.03) do
+        h = (h + 0.012) % 1
+        local c = Color3.fromHSV(h, 0.9, 1)
+        MainStroke.Color = c
+        OpenBtn.TextColor3 = c
+        OBS.Color = c
+    end
+end)
+
 local angle = 0
-local lastSwing = 0
 
 RunService.Heartbeat:Connect(function(dt)
-    local target, dist = GetNearestPlayer()
+    local target, dist, nearbyPlayers = GetTargetsInfo()
     if target then
-        TargetLabel.Text = "Target: " .. target.Name .. " (" .. dist .. " studs)"
+        TargetLabel.Text = "Target: " .. target.Name .. " (" .. dist .. " studs) | نزیک: " .. #nearbyPlayers
     else
-        TargetLabel.Text = "Target: چاوەڕێی ئامانج..."
+        TargetLabel.Text = "Target: گەڕان بەدوای دوژمن..."
     end
 
     local myChar = LocalPlayer.Character
@@ -510,7 +588,7 @@ RunService.Heartbeat:Connect(function(dt)
     local myHRP = myChar:FindFirstChild("HumanoidRootPart")
     local myHum = myChar:FindFirstChildOfClass("Humanoid")
 
-    -- ١. کۆنترۆڵی خێرایی
+    -- ١. خێرایی سەروو ئاسایی + نەهێشتنی سڕبوون (Anti-Slow)
     if myHum then
         local isCarrying = myChar:FindFirstChildOfClass("Tool") ~= nil or myHum.PlatformStand
         if State.CarrySpeedEnabled and isCarrying then
@@ -520,88 +598,96 @@ RunService.Heartbeat:Connect(function(dt)
         end
     end
 
-    -- ٢. FLING TOUCH (بەبێ هەڵەی Wait لەناو Heartbeat)
+    -- ٢. NoClip (تێپەڕین بە دیواردا)
+    if State.NoClip then
+        for _, part in pairs(myChar:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    end
+
+    -- ٣. BLACK HOLE FLING (فڕێدانی دوژمن بە هێزێکی زۆر)
     if State.FlingTouch and myHRP then
         for _, part in pairs(myChar:GetDescendants()) do
             if part:IsA("BasePart") then
                 part.CanCollide = true
             end
         end
-        myHRP.AssemblyAngularVelocity = Vector3.new(0, 99999, 0)
+        myHRP.AssemblyAngularVelocity = Vector3.new(0, 250000, 0)
     end
 
-    -- ٣. Auto TP Spam Player
+    -- ٤. VOID TP SPAM (تەلەپۆرتی تارمایی بە دەور و سەر و ژێری دوژمن)
     if State.TPSpam and myHRP and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
         local tHRP = target.Character.HumanoidRootPart
-        angle = angle + (dt * 28)
-        local offset = Vector3.new(math.cos(angle) * 4.2, 1.2, math.sin(angle) * 4.2)
+        angle = angle + (dt * 55)
+        local radius = 3.5 + math.sin(angle * 2) * 1.5
+        local yBob = math.cos(angle * 2.5) * 3.0
+        local offset = Vector3.new(math.cos(angle) * radius, yBob, math.sin(angle) * radius)
         myHRP.CFrame = CFrame.new(tHRP.Position + offset, tHRP.Position)
         myHRP.AssemblyLinearVelocity = Vector3.zero
     end
 
-    -- ٤. BAT AIMBOT
-    if State.BatAimbot and myHRP and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") and dist <= 25 then
+    -- ٥. AUTO DODGE (خۆدزینەوەی خۆکار بۆ پشت سەری دوژمن)
+    if State.AutoDodge and myHRP and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") and dist < 10 and not State.TPSpam then
+        local tHRP = target.Character.HumanoidRootPart
+        local behindPos = tHRP.Position - (tHRP.CFrame.LookVector * 6)
+        myHRP.CFrame = CFrame.new(behindPos, tHRP.Position)
+    end
+
+    -- ٦. BAT AIMBOT (قوفڵی جەستە لەسەر دوژمن تا ٤٠ ستاد)
+    if State.BatAimbot and myHRP and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") and dist <= 40 then
         local tPos = target.Character.HumanoidRootPart.Position
         myHRP.CFrame = CFrame.new(myHRP.Position, Vector3.new(tPos.X, myHRP.Position.Y, tPos.Z))
     end
 
-    -- ٥. AUTO SPIN FAST
+    -- ٧. OVERLORD SPIN
     if State.SpinFast and myHRP and not State.TPSpam and not State.BatAimbot then
-        myHRP.CFrame = myHRP.CFrame * CFrame.Angles(0, math.rad(65), 0)
+        myHRP.CFrame = myHRP.CFrame * CFrame.Angles(0, math.rad(110), 0)
     end
 
-    -- ٦. AUTO BAT FAST
+    -- ٨. OMNI KILL AURA (هێرشی هەمەلایەنە بۆ هەموو یاریزانە نزیکەکان)
+    if State.OmniKillAura and myHRP and myHum and #nearbyPlayers > 0 then
+        if target and not State.TPSpam then
+            local tPos = target.Character.HumanoidRootPart.Position
+            myHRP.CFrame = CFrame.new(myHRP.Position, Vector3.new(tPos.X, myHRP.Position.Y, tPos.Z))
+        end
+        TriggerOverlordAttack(myChar, myHum, nearbyPlayers)
+    end
+
+    -- ٩. OVERLORD AUTO BAT
     if State.AutoBat and myHum then
-        local tool = myChar:FindFirstChildOfClass("Tool")
-        if not tool then
-            for _, item in pairs(LocalPlayer.Backpack:GetChildren()) do
-                if item:IsA("Tool") and (item.Name:lower():find("bat") or item.Name:lower():find("slap") or item.Name:lower():find("stick") or item.Name:lower():find("sword")) then
-                    myHum:EquipTool(item)
-                    tool = item
-                    break
-                end
-            end
-            if not tool then
-                local first = LocalPlayer.Backpack:FindFirstChildOfClass("Tool")
-                if first then
-                    myHum:EquipTool(first)
-                    tool = first
-                end
-            end
-        end
-        if tool and (tick() - lastSwing >= 0.06) then
-            lastSwing = tick()
-            tool:Activate()
-            for _, rem in pairs(tool:GetDescendants()) do
-                if rem:IsA("RemoteEvent") then
-                    pcall(function() rem:FireServer() end)
-                end
-            end
-        end
+        TriggerOverlordAttack(myChar, myHum, nearbyPlayers)
     end
 
-    -- ٧. Anti Fling & Anti Ragdoll
-    if State.AntiFling and myHum and myHRP and not State.FlingTouch then
+    -- ١٠. GOD ANTI-FLING & ANTI-STUN
+    if State.GodAntiFling and myHum and myHRP and not State.FlingTouch then
         myHum.PlatformStand = false
+        myHum.Sit = false
         local st = myHum:GetState()
         if st == Enum.HumanoidStateType.Ragdoll or st == Enum.HumanoidStateType.FallingDown or st == Enum.HumanoidStateType.Physics then
             myHum:ChangeState(Enum.HumanoidStateType.GettingUp)
         end
         for _, obj in pairs(myChar:GetDescendants()) do
-            if obj:IsA("BasePart") then
+            if obj:IsA("BasePart") and not State.NoClip then
                 obj.CanCollide = false
-            elseif obj:IsA("BallSocketConstraint") or obj:IsA("BodyVelocity") or obj:IsA("LinearVelocity") or obj:IsA("VectorForce") then
+            elseif obj:IsA("BallSocketConstraint") or obj:IsA("BodyVelocity") or obj:IsA("LinearVelocity") or obj:IsA("VectorForce") or obj:IsA("BodyForce") then
                 obj:Destroy()
+            elseif obj:IsA("Motor6D") and not obj.Enabled then
+                obj.Enabled = true
             end
+        end
+        if myHRP.AssemblyLinearVelocity.Magnitude > 95 and not State.NormalSpeedEnabled then
+            myHRP.AssemblyLinearVelocity = Vector3.new(0, myHRP.AssemblyLinearVelocity.Y < 0 and myHRP.AssemblyLinearVelocity.Y or 0, 0)
         end
     end
 
-    -- ٨. Aimbot (Camera Lock)
+    -- ١١. Aimbot (Camera Lock)
     if State.Aimbot and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
         Camera.CFrame = CFrame.new(Camera.CFrame.Position, target.Character.HumanoidRootPart.Position)
     end
 
-    -- ٩. ESP Player
+    -- ١٢. ESP Player
     for _, p in pairs(Players:GetPlayers()) do
         if p ~= LocalPlayer and p.Character then
             local hl = p.Character:FindFirstChild("BruskHighlight")
@@ -609,9 +695,9 @@ RunService.Heartbeat:Connect(function(dt)
                 if not hl then
                     hl = Instance.new("Highlight")
                     hl.Name = "BruskHighlight"
-                    hl.FillColor = Color3.fromRGB(0, 170, 255)
+                    hl.FillColor = Color3.fromRGB(255, 45, 85)
                     hl.OutlineColor = Color3.fromRGB(255, 255, 255)
-                    hl.FillTransparency = 0.5
+                    hl.FillTransparency = 0.4
                     hl.Parent = p.Character
                 end
             elseif hl then
@@ -620,7 +706,7 @@ RunService.Heartbeat:Connect(function(dt)
         end
     end
 
-    -- ١٠. ESP Line
+    -- ١٣. ESP Line
     if State.ESPLine and myHRP and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
         Att0.Parent = myHRP
         Att1.Parent = target.Character.HumanoidRootPart
